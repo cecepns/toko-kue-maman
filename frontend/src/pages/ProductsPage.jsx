@@ -397,7 +397,7 @@ export default function ProductsPage() {
 
           {form.product_type === 'titipan' && (
             <AsyncApiSelect
-              label="Pilih Penitip (Cari via API)"
+              label="Pilih Penitip"
               required
               endpoint={API_ENDPOINTS.CONSIGNORS.LIST}
               queryParams={{ is_active: 1 }}

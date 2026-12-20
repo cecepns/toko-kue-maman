@@ -54,6 +54,8 @@ export default function AsyncApiSelect({
         isClearable={isClearable}
         isDisabled={isDisabled}
         styles={selectCustomStyles}
+        menuPosition="fixed"
+        menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
         loadingMessage={() => 'Mencari data...'}
         noOptionsMessage={({ inputValue }) =>
           inputValue ? `Tidak ditemukan "${inputValue}"` : 'Ketik untuk mencari...'

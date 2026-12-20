@@ -463,7 +463,8 @@ export default function ConsignmentsPage({ settings }) {
                 >
                   <div className="sm:col-span-5">
                     <AsyncApiSelect
-                      label={idx === 0 ? 'Pilih Kue (Cari API)' : undefined}
+                      key={`cake-${idx}-${formConsignor?.value || 'all'}`}
+                      label={idx === 0 ? 'Pilih Kue' : undefined}
                       endpoint={API_ENDPOINTS.PRODUCTS.LIST}
                       queryParams={{
                         product_type: 'titipan',

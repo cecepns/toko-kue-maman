@@ -15,10 +15,14 @@ export const selectCustomStyles = {
   }),
   menu: (base) => ({
     ...base,
-    zIndex: 70,
+    zIndex: 9999,
     borderRadius: '0.5rem',
     overflow: 'hidden',
     fontSize: '0.875rem',
+  }),
+  menuPortal: (base) => ({
+    ...base,
+    zIndex: 9999,
   }),
   option: (base, state) => ({
     ...base,
@@ -65,6 +69,8 @@ export default function SelectField({
         isDisabled={isDisabled}
         styles={selectCustomStyles}
         menuPlacement={menuPlacement}
+        menuPosition="fixed"
+        menuPortalTarget={typeof document !== 'undefined' ? document.body : null}
         noOptionsMessage={() => 'Tidak ada pilihan'}
       />
       {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
